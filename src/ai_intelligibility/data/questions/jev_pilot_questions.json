@@ -1,0 +1,39 @@
+{
+  "_doc": "Judge questions for denominal_verbs: shared definitions and one TypeSafe Noul question per candidate. The question wording is the paper's and is kept verbatim. {item} is replaced by the item's state path, e.g. `items[7]`. Examples are invented, never corpus sentences.",
+  "version": 1,
+  "parts": {
+    "c": {
+      "definitions": {
+        "verb_use": {
+          "what": "The target word functions as a verb in the sentence: it names an action, process or state, as a finite verb, an imperative, an infinitive, or a participle or gerund in a verbal role.",
+          "examples": ["We should [bottle] the rest tomorrow.", "Stop [overthinking] it.", "They [emailed] the whole team."],
+          "not": ["A noun: 'Pass me the [bottle].'", "An adjective or modifier: 'the [email] address'", "Part of a name or a quoted label"]
+        },
+        "denominal_verb": {
+          "what": "A verb whose meaning is built directly on a noun: to do something with, as, into, onto or to the thing the noun names. Both established uses and new uses count.",
+          "examples": ["She [emailed] me the draft. (send by email)", "Let's [table] this for now. (put on the table)", "We [bucketed] the errors by type. (sort into buckets)", "I'll [spreadsheet] the budget tonight. (put into a spreadsheet)"],
+          "not": ["Verbs whose meaning is not built on a noun, even when the same spelling is also a noun: 'They [run] every morning.', 'Prices [change] often.', 'I [love] this.'", "Nouns and adjectives that are not used as verbs"]
+        },
+        "novel_verb_use": {
+          "what": "A verb use that a typical adult English speaker would find unfamiliar or inventive: not a verb sense listed in a standard dictionary, or a familiar verb stretched to a clearly new meaning.",
+          "examples": ["I'll [spreadsheet] the budget tonight.", "Can you [Slack] me the link?", "Let me [whiteboard] the architecture first."],
+          "not": ["Ordinary, dictionary-listed verb senses, including common informal ones: 'She [emailed] me.', 'Let's [table] this.', 'I [texted] him.'"]
+        }
+      },
+      "questions": {
+        "c_is_verb": {
+          "instructions": "In {item}.sentence (the target is bracketed in {item}.sentence_with_target_marked), is {item}.target.word used as a verb, as defined in `definitions.verb_use`?",
+          "criteria": {"true": "The target word functions as a verb in this sentence.", "false": "The target word is a noun, adjective, name, label or other non-verb in this sentence."}
+        },
+        "c_denominal": {
+          "instructions": "In {item}.sentence (the target is bracketed in {item}.sentence_with_target_marked), is {item}.target.word a denominal verb, as defined in `definitions.denominal_verb`?",
+          "criteria": {"true": "The target is used as a verb and its meaning is built on a noun.", "false": "The target is not used as a verb, or its verb meaning is not built on a noun."}
+        },
+        "c_novel": {
+          "instructions": "In {item}.sentence (the target is bracketed in {item}.sentence_with_target_marked), is {item}.target.word a novel verb use, as defined in `definitions.novel_verb_use`?",
+          "criteria": {"true": "The target is used as a verb in a sense a typical English speaker would find unfamiliar or inventive.", "false": "The target is not used as a verb, or its verb sense is ordinary and dictionary-listed."}
+        }
+      }
+    }
+  }
+}

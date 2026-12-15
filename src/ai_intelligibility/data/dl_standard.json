@@ -1,0 +1,12 @@
+{
+ "source": "Wikipedia reference sample (the paper's general tier), parsed with en_core_web_trf 3.8.0",
+ "definition": "share of dependency arcs (punctuation and root excluded) in each sentence-length band",
+ "weights": {
+  "1_5": 0.09244922069432868,
+  "6_10": 0.11288088227356957,
+  "11_15": 0.1731803707324094,
+  "16_20": 0.21851743018032876,
+  "21_30": 0.4029720961193636
+ },
+ "n_arcs": 333502
+}

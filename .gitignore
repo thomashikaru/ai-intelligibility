@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+results/
+runs/
+.ai-intelligibility-cache/
+.env
+.env.*
+*.key
+.leakscan-local
+.DS_Store
+.ipynb_checkpoints/

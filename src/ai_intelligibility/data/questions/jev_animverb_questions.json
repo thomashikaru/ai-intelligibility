@@ -1,0 +1,43 @@
+{
+  "_doc": "Judge questions for animate_verb_inanimate_subject (verbs that normally take an animate subject, used with an inanimate subject): shared definitions and one TypeSafe Noul question per candidate. The question wording is the paper's and is kept verbatim. {item} is replaced by the item's state path, e.g. `items[7]`. Every example is invented; none is a corpus sentence, and none uses a verb found among the candidates, so the wording cannot prime the judge.",
+  "version": 1,
+  "parts": {
+    "e": {
+      "definitions": {
+        "living_being_action": {
+          "what": "An action, process or state that, taken in its basic literal meaning, only a person or an animal can do: acts of the body, of perception, of thought, of feeling, of speech, or of social life.",
+          "examples": ["chew, limp, sweat, sleep (body)", "watch, taste, listen (perception)", "wonder, decide, remember, intend (thought)", "resent, panic, enjoy (feeling)", "promise, apologise, insist (speech)", "betray, forgive, negotiate (social life)"],
+          "not": ["Actions any object or process can undergo or perform: fall, spin, expand, dissolve, cost, contain, continue.", "Actions of machinery that were never about living beings: rotate, transmit, compile, render."]
+        },
+        "non_living_subject": {
+          "what": "The grammatical subject of the bracketed verb is not alive: an object, a substance, a place, a machine, a piece of software or data, an event, a time, a number, or an abstraction such as an idea, a rule, a feeling, a plan or a claim.",
+          "examples": ["The stylesheet [wins] over the inline rule.", "That assumption [hides] a second problem.", "Tuesday [decides] everything.", "The migration script [insists] on a backup."],
+          "not": ["People and groups of people: a user, the team, the reader, the committee, the crowd.", "Animals and other creatures, real or invented, including talking ones in a story: the cat, the dragon, the robot narrator who calls itself I.", "A subject that could be either and the sentence does not settle: a name on its own, or a bare it or they with no antecedent in the sentence."]
+        },
+        "everyday_sense": {
+          "what": "The use is an ordinary, established sense of the verb that a typical adult English reader would pass over without noticing anything unusual — including the fixed senses of technical writing.",
+          "examples": ["The server [refused] the connection.", "The compiler [complains] about the unused import.", "The clock [says] half past four.", "The road [runs] along the river."],
+          "not": ["Uses a reader would notice as figurative, playful or invented: 'The migration [sulked] for an hour.', 'The stylesheet [apologised] and gave up.'"]
+        }
+      },
+      "questions": {
+        "e_living_verb_nonliving_subject": {
+          "instructions": "In {item}.sentence (the verb is bracketed in {item}.sentence_with_verb_marked), is the subject of the bracketed verb a non-living thing as defined in `definitions.non_living_subject`, AND is the bracketed verb one that, in its basic literal meaning, names a `definitions.living_being_action`? Answer for the sentence as written, whatever its style: an ordinary technical phrasing counts if it meets both halves, and so does a line from a story.",
+          "criteria": {"true": "The subject is not alive and the verb literally names something only a person or animal does.", "false": "The subject is a person, an animal or a creature, or the subject's animacy is unsettled, or the verb names something a non-living thing can literally do."}
+        },
+        "e_subject_nonliving": {
+          "instructions": "In {item}.sentence, is the subject of the bracketed verb in {item}.sentence_with_verb_marked — the parser read it as {item}.subject_word — a non-living thing, as defined in `definitions.non_living_subject`?",
+          "criteria": {"true": "The subject is an object, a machine, software, data, a place, an event or an abstraction.", "false": "The subject is a person, a group of people, an animal or another creature, or the sentence does not settle which."}
+        },
+        "e_verb_literally_living": {
+          "instructions": "Consider the verb {item}.verb.lemma on its own, not this sentence. In its basic literal meaning, does it name a `definitions.living_being_action`?",
+          "criteria": {"true": "Literally, only a person or an animal does this.", "false": "A non-living thing can literally do this, or the verb has no literal living-being meaning."}
+        },
+        "e_everyday_sense": {
+          "instructions": "In {item}.sentence (the verb is bracketed in {item}.sentence_with_verb_marked), is the bracketed verb used in an `definitions.everyday_sense`?",
+          "criteria": {"true": "An established sense, including a fixed technical one, that a reader would pass over without noticing.", "false": "A reader would notice this use as figurative, playful or invented."}
+        }
+      }
+    }
+  }
+}

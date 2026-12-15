@@ -1,0 +1,31 @@
+# An example config: chat transcripts exported as JSON lines (examples/chat_export.jsonl),
+# compared by model, with the paper's main round trip. Run from the repo root:
+#   ai-intelligibility estimate -c examples/ai-intelligibility.yaml
+#   ai-intelligibility run -c examples/ai-intelligibility.yaml
+output_dir: results/example_chat
+
+data:
+  kind: chat_jsonl
+  path: examples/chat_export.jsonl
+  conversation_id_col: id
+  group_cols: [model]
+  register: chat
+
+features:
+  - dependency_length
+  - object_relatives
+  - noun_stacks
+  - ngram_surprisal: {lm: gpt2}
+  - denominal_verbs
+  - animate_verb_inanimate_subject
+
+round_trip:
+  enabled: true
+  translations:
+    - {translator: nllb, pivot: jpn_Jpan}
+
+judge:
+  provider: none            # candidates only; set typesafe or python to judge them
+
+compute:
+  device: auto

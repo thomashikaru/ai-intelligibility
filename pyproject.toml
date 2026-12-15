@@ -1,0 +1,68 @@
+[project]
+name = "ai-intelligibility"
+version = "0.1.0"
+description = "Compute the linguistic features of 'Why is AI-generated language so hard to understand?' on your own corpus, with the paper's translation round trips."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.14"   # kenlm and torch wheels lag new Pythons
+authors = [{ name = "Thomas Hikaru Clark" }, { name = "Matias B. Martin" }, { name = "Kyle Mahowald" }]
+keywords = ["linguistics", "llm", "readability", "dependency-parsing", "nlp"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pydantic>=2.7",
+    "pyyaml>=6",
+    "platformdirs>=4",
+    "markdown-it-py>=3.0",
+    "syntok>=1.4",
+    "spacy>=3.8,<3.9",
+    "nltk>=3.9",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+trf = ["spacy-transformers>=1.3,<1.4"]
+lm = ["torch>=2.2", "transformers>=4.45"]
+roundtrip = ["torch>=2.2", "transformers>=4.45,<5", "sentencepiece>=0.2", "protobuf>=4"]
+kenlm = ["kenlm>=0.2"]
+typesafe = ["typesafe-sdk>=0.6"]
+hf = ["datasets>=2.19"]
+judge = ["anthropic>=0.70"]            # for examples/llm_judge.py
+all = ["ai-intelligibility[trf,lm,roundtrip,kenlm,typesafe,hf,judge]"]
+
+[project.scripts]
+ai-intelligibility = "ai_intelligibility.cli:main"
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2610.29162"
+
+[dependency-groups]
+# The development environment also carries the paper's parser, so `uv sync` keeps it.
+dev = ["pytest>=8", "en-core-web-trf"]
+
+[tool.uv.sources]
+en-core-web-trf = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.8.0/en_core_web_trf-3.8.0-py3-none-any.whl" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_intelligibility"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: needs the parser or a translator model (deselect with -m 'not slow')",
+    "network: downloads a model",
+    "lexicons: needs WordNet/VerbNet (ai-intelligibility download lexicons)",
+]
